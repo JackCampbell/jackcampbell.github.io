@@ -165,6 +165,16 @@ CodeEd includes a form designer for `wxWidgets` desktop applications. Place cont
 ![frame](assets/codeed2-style.png)
 ![frame](assets/codeed2-preferences.png)
 
+## Makefile Support
+
+Any folder with a `Makefile` opens as a project, with nothing to convert or set up.
+
+* __Code assist from your Makefile:__ CodeEd asks `make` how each file is compiled (a dry run, nothing is built), so completion and error checking use the same flags, defines and include folders as your build. This happens each time the project opens; after you change the Makefile, __Run > Reload Cache__ (`Ctrl+Shift+K`) reads it again.
+* __Build__ (`Ctrl+B`) runs `make all`, __Clean__ runs `make clean` and __Install__ runs `make install`. Builds can run in parallel on every CPU core, and a verbose option shows more detail from `make`.
+* __New Project > Makefile__ creates a ready Makefile with `all`, `clean` and `rebuild` targets, and a `build` folder for object files.
+* __File > Edit Build File__ opens the Makefile, with syntax colouring.
+* The `make` program can be chosen in __Preferences > Paths__, for example `gmake` or a cross-compiler's make.
+
 ## CMake Support
 
 CMake support allows you to build, automate, test, package and install software in a multi-platform environment.
